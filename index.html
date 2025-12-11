@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postagem de Blog - Projeto 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topo">
+        <nav class="navbar">
+            <h1 class="logo">MiniBlog</h1>
+        </nav>
+    </header>
+
+    <main>
+        <section class="container">
+            <h2>Criar novo post</h2>
+            <p class="descricao">
+                Preencha o título e o conteúdo do seu post e clique em <strong>Publicar</strong>.
+                Vamos enviar esses dados para uma API e mostrar o que voltou na tela.
+            </p>
+
+            <!-- ENTRADA DE DADOS (INPUT / OUTPUT) -->
+            <form id="form-post" class="card">
+                <div class="campo">
+                    <label for="titulo">Título do post</label>
+                    <input type="text" id="titulo" name="titulo" placeholder="Digite o título aqui" required>
+                </div>
+
+                <div class="campo">
+                    <label for="conteudo">Conteúdo</label>
+                    <textarea id="conteudo" name="conteudo" rows="5" placeholder="Escreva seu conteúdo aqui..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="btn">Publicar</button>
+
+                <p id="status-mensagem" class="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- SAÍDA / RENDERIZAÇÃO DO POST -->
+        <section class="container">
+            <h2>Post publicado (retorno da API)</h2>
+
+            <article class="card card-render">
+                <h3 id="renderizador-titulo">Seu título aparecerá aqui...</h3>
+                <p id="renderizador-conteudo">
+                    Assim que o post for enviado para a API, o conteúdo retornado será exibido aqui.
+                </p>
+                <small id="renderizador-id" class="post-id"></small>
+            </article>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>Projeto de certificação 2 – Postagem de blog</p>
+    </footer>
+
+    <!-- LIGAÇÃO COM O JAVASCRIPT -->
+    <script src="main.js"></script>
+</body>
+
+</html>
